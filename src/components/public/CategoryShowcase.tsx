@@ -57,7 +57,8 @@ export default function CategoryShowcase() {
                 {c.imageUrl ? (
                   <>
                     <img
-                      src={`http://localhost:5000${c.imageUrl}`}
+                      src={`${import.meta.env.VITE_API_SERVER_URL}${c.imageUrl}`}
+                      
                       alt={c.name}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />

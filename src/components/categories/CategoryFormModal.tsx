@@ -150,7 +150,8 @@ export default function CategoryFormModal({
                       <img src={preview} className="w-full h-full object-cover" alt="Preview" />
                     ) : initial?.imageUrl ? (
                       <img
-                        src={`http://localhost:5000${initial.imageUrl}`}
+                        src={`${import.meta.env.VITE_API_SERVER_URL}${initial.imageUrl}`}
+                      
                         className="w-full h-full object-cover"
                         alt="Current"
                       />
