@@ -22,14 +22,16 @@ export default function CategoryShowcase() {
   useEffect(() => {
     load();
   }, []);
-
+  const BASE_URL = import.meta.env.VITE_SERVER_URL;
   return (
     <section className="mt-12 md:mt-16 max-w-7xl mx-auto">
       <div className="flex items-end justify-between gap-4 flex-col sm:flex-row mb-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <Sparkles className="text-emerald-500" size={20} />
-            <span className="text-sm font-semibold text-emerald-600 uppercase tracking-wide">Available Now</span>
+            <span className="text-sm font-semibold text-emerald-600 uppercase tracking-wide">
+              Available Now
+            </span>
           </div>
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
             Choose Your Gaming Setup
@@ -43,7 +45,10 @@ export default function CategoryShowcase() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-72 rounded-2xl bg-slate-100 animate-pulse" />
+            <div
+              key={i}
+              className="h-72 rounded-2xl bg-slate-100 animate-pulse"
+            />
           ))}
         </div>
       ) : (
@@ -57,8 +62,7 @@ export default function CategoryShowcase() {
                 {c.imageUrl ? (
                   <>
                     <img
-                      src={`${import.meta.env.VITE_API_SERVER_URL}${c.imageUrl}`}
-                      
+                      src={`${BASE_URL}${c.imageUrl}`}
                       alt={c.name}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
@@ -66,21 +70,24 @@ export default function CategoryShowcase() {
                   </>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <span className="text-slate-300 text-sm font-semibold">No Image</span>
+                    <span className="text-slate-300 text-sm font-semibold">
+                      No Image
+                    </span>
                   </div>
                 )}
               </div>
 
               <div className="p-5">
-                <p className="font-bold text-lg text-slate-900 truncate">{c.name}</p>
+                <p className="font-bold text-lg text-slate-900 truncate">
+                  {c.name}
+                </p>
                 <p className="text-sm text-slate-600 mt-2 line-clamp-2 leading-relaxed">
                   {c.description}
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-lg bg-gradient-to-r from-emerald-50 to-emerald-100 text-emerald-700 border-2 border-emerald-200">
-                    <BadgeIndianRupee size={14} />
-                    ₹{c.hourlyPrice}/hr
+                    <BadgeIndianRupee size={14} />₹{c.hourlyPrice}/hr
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-lg bg-gradient-to-r from-teal-50 to-teal-100 text-teal-700 border-2 border-teal-200">
                     <Users size={14} />
@@ -101,8 +108,12 @@ export default function CategoryShowcase() {
           <div className="w-20 h-20 rounded-full bg-slate-100 mx-auto flex items-center justify-center mb-4">
             <Sparkles className="text-slate-400" size={32} />
           </div>
-          <p className="text-lg font-bold text-slate-900">No categories available</p>
-          <p className="text-sm text-slate-600 mt-2">Check back soon for gaming setups!</p>
+          <p className="text-lg font-bold text-slate-900">
+            No categories available
+          </p>
+          <p className="text-sm text-slate-600 mt-2">
+            Check back soon for gaming setups!
+          </p>
         </div>
       )}
     </section>

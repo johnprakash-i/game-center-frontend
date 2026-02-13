@@ -113,7 +113,7 @@ export default function Book() {
       setBookingLoading(false);
     }
   };
-
+const BASE_URL = import.meta.env.VITE_SERVER_URL;
   return (
     <PublicLayout>
       <section className="pt-6 md:pt-10 max-w-7xl mx-auto">
@@ -178,7 +178,7 @@ export default function Book() {
                       >
                         {c.imageUrl ? (
                           <img
-                            src={`${import.meta.env.VITE_API_SERVER_URL}${c.imageUrl}`}
+                              src={`${BASE_URL}${c.imageUrl}`}
                             alt={c.name}
                             className="w-full h-full object-cover"
                           />

@@ -64,7 +64,7 @@ export default function CategoryFormModal({
 
     onSubmit(fd);
   };
-
+const BASE_URL = import.meta.env.VITE_SERVER_URL;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
       <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border-2 border-emerald-200 overflow-hidden animate-slideUp max-h-[90vh] flex flex-col">
@@ -150,7 +150,7 @@ export default function CategoryFormModal({
                       <img src={preview} className="w-full h-full object-cover" alt="Preview" />
                     ) : initial?.imageUrl ? (
                       <img
-                        src={`${import.meta.env.VITE_API_SERVER_URL}${initial.imageUrl}`}
+                        src={`${BASE_URL}${initial.imageUrl}`}
                       
                         className="w-full h-full object-cover"
                         alt="Current"
